@@ -2,7 +2,7 @@
 // (or $MAKEFUN_OUTPUT_DIR) and writes /output/dossier.json with
 // buildDossier from ./vendor/makefun-game.ts. Node standard library only.
 // Deterministic: two runs write byte-identical output.
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -10,8 +10,10 @@ import { buildDossier } from './vendor/makefun-game.ts';
 const repoRoot = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR || '/output');
 
-rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
+for (const entry of readdirSync(outDir)) {
+  rmSync(join(outDir, entry), { recursive: true, force: true });
+}
 
 const gameSrc = join(repoRoot, 'game');
 const shotsSrc = join(repoRoot, 'screenshots');
