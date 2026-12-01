@@ -11,7 +11,7 @@ export function newCrow() {
 
 // Each day there is a chance a crow visits. Scarecrows shrink the odds.
 export function maybeSpawnCrow(rng, day, scarecrowBeds, beds) {
-  if (chance(rng, 0.45)) return null;
+  if (chance(rng, 0.35)) return null;
   const candidates = beds
     .map((b, i) => ({ b, i }))
     .filter(({ b }) => b.cropId && b.progress > 0.1 && b.progress < 1);
